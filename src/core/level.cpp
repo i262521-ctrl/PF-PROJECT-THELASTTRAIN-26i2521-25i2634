@@ -13,12 +13,6 @@ using namespace std;
 
 // Modular implementation using primitive arrays for map parsing and verification
 
-
-// ---------------------------------------------------------------
-// getEntityName
-// Converts an entity symbol (like '<' or ')') into a readable name.
-// Uses a switch statement instead of a long if / else-if chain.
-// ---------------------------------------------------------------
 const char* getEntityName(char entitySymbol)
 {
     const char* name = "Unknown Item";   // default if no case matches
@@ -113,7 +107,7 @@ bool loadBuildingMap(const char* filename,
     int r = 0;
     int e = 0;
 
-    // ---------- Step 1: clear connections ----------
+    //clear connections
     f = 0;
     while (f < NUM_FLOORS)
     {
@@ -126,7 +120,7 @@ bool loadBuildingMap(const char* filename,
         f++;
     }
 
-    // ---------- Step 1b: clear entity counts and entity slots ----------
+    //clear entity counts and entity slot
     f = 0;
     while (f < NUM_FLOORS)
     {
@@ -146,7 +140,7 @@ bool loadBuildingMap(const char* filename,
         f++;
     }
 
-    // ---------- Step 2: connections ----------
+    //  Step 2: connections 
     // horizontalConn[floor][n] describes the link between room n+1 and room n+2
 
     // Floor 1
@@ -231,10 +225,8 @@ bool loadBuildingMap(const char* filename,
 }
 
 
-// ---------------------------------------------------------------
 // loadInitialState
-// Sets every starting value for a new game.
-// ---------------------------------------------------------------
+
 bool loadInitialState(const char* filename,  int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY],
 int& inventoryCount,  bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft)
 {
@@ -261,10 +253,6 @@ int& inventoryCount,  bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft)
 }
 
 
-// ---------------------------------------------------------------
-// validateStartingRoom
-// A start position is valid only if the floor AND the room are in range.
-// ---------------------------------------------------------------
 bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
 {
     bool floorOk = true;

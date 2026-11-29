@@ -28,7 +28,7 @@ int main() {
     const char* initStateFile = "data/initial-state.txt";
 
     if (!loadBuildingMap(mapFile, horizontalConn, roomEntities, entityCounts)) {
-        std::cerr << "Error: Could not load " << mapFile << "\n";
+        std::cerr << "Error: Could not load " << mapFile << "\n"; // std::cerr = error stream (showes in console, different from cout)
         return 1;
     }
 
@@ -39,8 +39,9 @@ int main() {
     }
 
     std::cout << "===========================================\n";
-    std::cout << " THE LAST TRAIN - SIMULATION INITIALIZED   \n";
+    std::cout << "            * THE LAST TRAIN *             \n";
     std::cout << "===========================================\n";
+
 
     runSimulation(playerFloor, playerRoom, energy, time, score,
                   inventory, inventoryCount, objectives, emergencyTripsLeft,
